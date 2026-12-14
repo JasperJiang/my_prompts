@@ -16,11 +16,9 @@
 
 - 本仓库的技能只允许用户显式调用。即使任务与技能描述相符，也不要主动调用或串联执行其他技能。
 - 每个技能的 `SKILL.md` 顶部 YAML 必须设置 `disable-model-invocation: true`，并在同目录的 `agents/openai.yaml` 中设置 `policy.allow_implicit_invocation: false`。
-- 保持 Codex 和 Claude Code 共用同一份技能，配套资源使用相对路径。新增分类或技能无需修改安装脚本。
-- 只管理本仓库技能的软链接，保留其他技能和客户端全局设置。安装后用 `./install.sh --check` 检查。
+- 保持 Codex 和 Claude Code 共用同一份技能，配套资源使用相对路径。通过插件市场安装和更新。
 
 ## 插件发布
 
 - 两个客户端共用根目录的 `.claude-plugin/marketplace.json` 和各插件的 `.claude-plugin/plugin.json`。每个插件的技能放在 `plugins/<插件名>/skills/<技能名>/`，引用的资源必须在同一插件内。
-- 发布时递增对应插件清单中的版本，验证市场和插件清单。保留技能的 `j-skill-` 前缀，文档中区分插件调用名和开发模式调用名。
-- 同一个客户端避免同时安装同一组技能的插件和开发软链接。
+- 发布时递增对应插件清单中的版本，验证市场和插件清单。文档中使用包含插件名称的完整调用命令。
