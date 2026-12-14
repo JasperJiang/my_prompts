@@ -1,5 +1,5 @@
 ---
-name: dev-regression-run
+name: j-skill-dev-regression-run
 description: 读取项目回归测试指引与已有 Case，按明确范围在授权测试环境实际执行、查询证据、逐项验收并输出回归报告。
 ---
 # 自动化回归执行
@@ -42,4 +42,4 @@ description: 读取项目回归测试指引与已有 Case，按明确范围在�
 - 表格：验收项 ID | 预期 | 实际 | 证据 | 状态。
 - 失败、阻塞、跳过原因，建议定位路径，清理结果及遗留风险。
 - 全局结论：任一 FAIL 则 FAIL；否则任一 BLOCKED 则 BLOCKED；否则仅当所有选定必需用例实际通过才 PASS；存在选定必需用例未执行则 BLOCKED；没有实际执行的用例不得给出通过结论。
-报告中区分观察事实与推测，不擅自修改代码或预期。如发现文档过期，报告建议调用 `dev-regression-update`，由维护流程处理。
+报告中区分观察事实与推测，不擅自修改代码或预期。如发现文档过期，报告建议调用 `j-skill-dev-regression-update`，由维护流程处理。
