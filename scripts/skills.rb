@@ -28,9 +28,10 @@ end
 
 skills = {}
 Dir.chdir(root) do
-  Dir.glob("**/j-skill-*/SKILL.md").sort.each do |file|
+  Dir.glob("plugins/*/skills/*/SKILL.md").sort.each do |file|
     dir = File.dirname(File.absolute_path(file))
     name = File.basename(dir)
+    abort "缺少 j-skill- 前缀：#{name}" unless name.start_with?("j-skill-")
     abort "技能重名：#{name}" if skills.key?(name)
     validate(dir) unless action == "uninstall"
     skills[name] = dir
@@ -43,10 +44,20 @@ targets.each_value do |base|
   FileUtils.mkdir_p(base) if action == "install" && !check
   skills.each do |name, source|
     dest = File.join(base, name)
-    if File.symlink?(dest) && File.readlink(dest) == source
+    target = File.symlink?(dest) ? File.readlink(dest) : nil
+    # 仅迁移这个仓库在插件化之前创建的回归技能链接。
+    legacy = source == File.join(root, "plugins/j-regression/skills", name) &&
+      target == File.join(root, "regression", name) && !File.exist?(target)
+    if target == source || legacy
       if action == "uninstall"
         File.unlink(dest)
         puts "已移除 #{dest}"
+      elsif legacy && check
+        warn "旧链接待迁移，请运行 ./install.sh：#{dest}"
+        ok = false
+      elsif legacy
+        FileUtils.ln_sf(source, dest)
+        puts "已迁移 #{dest}"
       else
         puts "已关联 #{dest}"
       end

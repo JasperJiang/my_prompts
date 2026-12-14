@@ -1,0 +1,12 @@
+{
+  "name": "jasper-skills",
+  "owner": { "name": "JasperJiang" },
+  "description": "Jasper 的个人技能，按任务分类安装，按需手动调用。",
+  "plugins": [
+    {
+      "name": "j-regression",
+      "source": "./plugins/j-regression",
+      "description": "初始化和维护回归测试文档，在授权测试环境执行选定用例。"
+    }
+  ]
+}

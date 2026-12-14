@@ -1,0 +1,6 @@
+{
+  "name": "j-regression",
+  "version": "1.0.0",
+  "description": "手动调用三个独立技能，分别初始化回归文档、更新用例和执行回归测试。",
+  "author": { "name": "JasperJiang" }
+}
