@@ -1,5 +1,6 @@
 ---
 name: j-skill-dev-regression-init
+disable-model-invocation: true
 description: 首次建立或补齐项目的 Markdown 回归测试指引和分组用例。根据业务规则设计独立功能与端到端验证，检查覆盖和可复测性。只生成文档，不执行测试。
 ---
 # 回归测试初始化

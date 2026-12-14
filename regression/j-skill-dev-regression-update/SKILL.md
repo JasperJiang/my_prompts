@@ -1,5 +1,6 @@
 ---
 name: j-skill-dev-regression-update
+disable-model-invocation: true
 description: 根据需求、代码变更、历史 Bug 或用户反馈增量维护已有回归测试指引及用例，识别受影响场景并同步索引。不实际执行测试。
 ---
 # 回归测试增量维护

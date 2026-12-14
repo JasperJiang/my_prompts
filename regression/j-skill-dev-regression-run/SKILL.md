@@ -1,5 +1,6 @@
 ---
 name: j-skill-dev-regression-run
+disable-model-invocation: true
 description: 读取项目回归测试指引与已有 Case，按明确范围在授权测试环境实际执行、查询证据、逐项验收并输出回归报告。
 ---
 # 自动化回归执行
